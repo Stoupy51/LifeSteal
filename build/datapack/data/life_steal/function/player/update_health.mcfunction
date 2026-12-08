@@ -29,5 +29,5 @@ execute if entity @s[tag=life_steal.last_chance] run scoreboard players remove #
 execute if entity @s[tag=life_steal.last_chance] store result storage life_steal:main health int 1 run scoreboard players get #temp life_steal.data
 
 function life_steal:player/update_macro with storage life_steal:main
-execute at @s run playsound entity.player.levelup ambient @s
+execute at @s run playsound entity.player.levelup ambient @s ~ ~ ~ 0.5
 

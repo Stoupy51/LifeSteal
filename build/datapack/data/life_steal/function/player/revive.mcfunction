@@ -17,7 +17,7 @@ $execute store success score #is_spectator life_steal.data if entity @a[name=$(p
 $execute if score #is_spectator life_steal.data matches 1 run gamemode survival @a[name=$(player)]
 $execute if score #is_spectator life_steal.data matches 1 run tp @a[name=$(player)] @s
 $execute if score #is_spectator life_steal.data matches 1 run tellraw @a [{"selector":"@s","color":"green"},{"text":" used a revive beacon to revive '$(player)'!"}]
-execute if score #is_spectator life_steal.data matches 1 as @a at @s run playsound ui.toast.challenge_complete ambient @s
+execute if score #is_spectator life_steal.data matches 1 as @a at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $execute if score #is_spectator life_steal.data matches 1 if score USE_HALF_HEARTS life_steal.data matches 0 run scoreboard players operation @a[name=$(player)] life_steal.hearts = REVIVED_HEARTS life_steal.data
 $execute if score #is_spectator life_steal.data matches 1 if score USE_HALF_HEARTS life_steal.data matches 1 run scoreboard players operation @a[name=$(player)] life_steal.hearts = REVIVED_HEARTS life_steal.data
 $execute if score #is_spectator life_steal.data matches 1 if score USE_HALF_HEARTS life_steal.data matches 1 run scoreboard players operation @a[name=$(player)] life_steal.hearts *= #2 life_steal.data
@@ -40,7 +40,7 @@ $execute store success score #is_pardoned life_steal.data run function life_stea
 
 # Revive the player: announce it, restore their hearts and flag them so the tick function fixes their health on join
 $tellraw @a [{"selector":"@s","color":"green"},{"text":" used a revive beacon to revive '$(player)'!"}]
-execute as @a at @s run playsound ui.toast.challenge_complete ambient @s
+execute as @a at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $scoreboard players operation $(player) life_steal.hearts = REVIVED_HEARTS life_steal.data
 $execute if score USE_HALF_HEARTS life_steal.data matches 1 run scoreboard players operation $(player) life_steal.hearts *= #2 life_steal.data
 $scoreboard players set $(player) life_steal.data 1
