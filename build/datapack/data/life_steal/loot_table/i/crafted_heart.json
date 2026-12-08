@@ -13,7 +13,9 @@
 								"minecraft:damage_resistant": {
 									"types": "#life_steal:is_explosion_or_fire"
 								},
-								"minecraft:consumable": {},
+								"minecraft:consumable": {
+									"sound": "entity.generic.eat"
+								},
 								"minecraft:item_model": "life_steal:crafted_heart",
 								"minecraft:item_name": {
 									"text": "Crafted Heart"

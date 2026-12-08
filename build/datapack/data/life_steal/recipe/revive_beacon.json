@@ -19,7 +19,9 @@
 		"id": "minecraft:recovery_compass",
 		"count": 1,
 		"components": {
-			"minecraft:consumable": {},
+			"minecraft:consumable": {
+				"sound": "entity.generic.eat"
+			},
 			"minecraft:lore": [
 				{
 					"text": "Rename the item to the username",

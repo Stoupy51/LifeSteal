@@ -1,5 +1,4 @@
 
-# ruff: noqa: E501
 # Imports
 from beet import Context
 from stewbeet import write_function
@@ -19,7 +18,7 @@ execute if entity @s[tag={ns}.last_chance] run scoreboard players remove #temp {
 execute if entity @s[tag={ns}.last_chance] store result storage {ns}:main health int 1 run scoreboard players get #temp {ns}.data
 
 function {ns}:player/update_macro with storage {ns}:main
-execute at @s run playsound entity.player.levelup ambient @s
+execute at @s run playsound entity.player.levelup ambient @s ~ ~ ~ 0.5
 """)
 
 	write_function(f"{ns}:player/update_macro", "$attribute @s max_health base set $(health)")

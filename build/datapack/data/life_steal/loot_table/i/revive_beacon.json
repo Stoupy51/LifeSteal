@@ -10,7 +10,9 @@
 						{
 							"type": "minecraft:set_components",
 							"components": {
-								"minecraft:consumable": {},
+								"minecraft:consumable": {
+									"sound": "entity.generic.eat"
+								},
 								"minecraft:lore": [
 									{
 										"text": "Rename the item to the username",

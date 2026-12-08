@@ -1,0 +1,35 @@
+{
+	"icon": {
+		"id": "minecraft:recovery_compass",
+		"components": {
+			"minecraft:damage_resistant": {
+				"types": "#life_steal:is_explosion_or_fire"
+			},
+			"minecraft:consumable": {
+				"sound": "entity.generic.eat"
+			},
+			"minecraft:item_model": "life_steal:crafted_heart",
+			"minecraft:item_name": {
+				"text": "Crafted Heart"
+			},
+			"minecraft:lore": [
+				["",{"text": "ꀁ","color": "white","italic": false,"font": "life_steal:tooltip"},{"text": "뀁LifeSteal","italic": false,"color": "white","font": "life_steal:tooltip"}]
+			],
+			"minecraft:custom_data": {
+				"life_steal": {"crafted_heart": true},
+				"smithed": {"id": "life_steal:crafted_heart","origin": "life_steal","ignore": {"functionality": true,"crafting": true}}
+			}
+		}
+	},
+	"title": "LifeSteal",
+	"items": [
+		{
+			"type": "unjank:loot",
+			"loot": [
+				"life_steal:i/crafted_heart",
+				"life_steal:i/heart",
+				"life_steal:i/revive_beacon"
+			]
+		}
+	]
+}

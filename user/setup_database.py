@@ -41,7 +41,9 @@ def beet_default(ctx: Context):
 		],
 		components={
 			"damage_resistant": {"types":f"#{ns}:is_explosion_or_fire"},
-			"consumable": {},
+			"consumable": {
+				"sound": "entity.generic.eat"
+			},
 		},
 	)
 
@@ -50,7 +52,9 @@ def beet_default(ctx: Context):
 		manual_category="misc",
 		components={
 			"damage_resistant": {"types":f"#{ns}:is_explosion_or_fire"},
-			"consumable": {},
+			"consumable": {
+				"sound": "entity.generic.eat"
+			},
 		},
 	)
 
@@ -81,7 +85,9 @@ def beet_default(ctx: Context):
 			},
 		},
 		components={
-			"consumable": {},
+			"consumable": {
+				"sound": "entity.generic.eat"
+			},
 			"lore":[
 				{"text":"Rename the item to the username","italic":False,"color":"gray"},
 				{"text":"of the player you want to revive.","italic":False,"color":"gray"},

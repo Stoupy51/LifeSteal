@@ -1,5 +1,4 @@
 
-# ruff: noqa: E501
 # Imports
 from beet import Advancement, Context, LootTable
 from stewbeet import JsonDict, set_json_encoder, write_function
@@ -47,7 +46,7 @@ $execute store success score #is_spectator {ns}.data if entity @a[name=$(player)
 $execute if score #is_spectator {ns}.data matches 1 run gamemode survival @a[name=$(player)]
 $execute if score #is_spectator {ns}.data matches 1 run tp @a[name=$(player)] @s
 $execute if score #is_spectator {ns}.data matches 1 run tellraw @a [{{"selector":"@s","color":"green"}},{{"text":" used a revive beacon to revive '$(player)'!"}}]
-execute if score #is_spectator {ns}.data matches 1 as @a at @s run playsound ui.toast.challenge_complete ambient @s
+execute if score #is_spectator {ns}.data matches 1 as @a at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $execute if score #is_spectator {ns}.data matches 1 if score USE_HALF_HEARTS {ns}.data matches 0 run scoreboard players operation @a[name=$(player)] {ns}.hearts = REVIVED_HEARTS {ns}.data
 $execute if score #is_spectator {ns}.data matches 1 if score USE_HALF_HEARTS {ns}.data matches 1 run scoreboard players operation @a[name=$(player)] {ns}.hearts = REVIVED_HEARTS {ns}.data
 $execute if score #is_spectator {ns}.data matches 1 if score USE_HALF_HEARTS {ns}.data matches 1 run scoreboard players operation @a[name=$(player)] {ns}.hearts *= #2 {ns}.data
@@ -70,7 +69,7 @@ $execute store success score #is_pardoned {ns}.data run function {ns}:player/par
 
 # Revive the player: announce it, restore their hearts and flag them so the tick function fixes their health on join
 $tellraw @a [{{"selector":"@s","color":"green"}},{{"text":" used a revive beacon to revive '$(player)'!"}}]
-execute as @a at @s run playsound ui.toast.challenge_complete ambient @s
+execute as @a at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $scoreboard players operation $(player) {ns}.hearts = REVIVED_HEARTS {ns}.data
 $execute if score USE_HALF_HEARTS {ns}.data matches 1 run scoreboard players operation $(player) {ns}.hearts *= #2 {ns}.data
 $scoreboard players set $(player) {ns}.data 1
