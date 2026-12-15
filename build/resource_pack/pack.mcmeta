@@ -3,8 +3,8 @@
 		"pack_format": 104,
 		"description": "LifeSteal [2.5.2] by Stoupy51",
 		"min_format": [
-			97,
-			1
+			104,
+			0
 		],
 		"max_format": [
 			9999,
