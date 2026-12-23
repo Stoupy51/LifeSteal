@@ -11,7 +11,7 @@ def setup_reached_min_hearts(ctx: Context) -> None:
 
 	write_function(f"{ns}:player/reached_min_hearts", f"""
 # If died from a player but not BAN_REACHING_MIN_HEARTS configuration, do not reward the killer
-execute unless score BAN_REACHING_MIN_HEARTS {ns}.data matches 1 run scoreboard players remove @a[scores={{{ns}.kill=1..}}] {ns}.kill 1
+execute if score #by_player {ns}.data matches 1 unless score BAN_REACHING_MIN_HEARTS {ns}.data matches 1 run scoreboard players remove @a[scores={{{ns}.kill=1..}}] {ns}.kill 1
 
 # Make sure player does not have less than minimum hearts
 execute if score @s {ns}.hearts < #real_min_hearts {ns}.data run scoreboard players operation @s {ns}.hearts = #real_min_hearts {ns}.data
@@ -44,16 +44,13 @@ execute if score #banned {ns}.data matches 0 run tellraw @a [{{"text":"[LifeStea
 """)
 
 	write_function(f"{ns}:player/ban_macro", f"""
-# Tellraw message
-$tellraw @a {{"text":"Player '$(player)' just got banned for reaching minimum hearts!","color":"red"}}
-
 # Ban player (isolated to prevent crashes if permission denied)
 execute store success score #banned {ns}.data run function {ns}:player/ban_player with storage {ns}:main
+$execute if score #banned {ns}.data matches 1 run tellraw @a {{"text":"Player '$(player)' just got banned for reaching minimum hearts!","color":"red"}}
 
-# Add player name to banned list
+# Add player name to banned list, where the revive beacon also looks for a player left in spectator mode
 execute unless data storage {ns}:main banned_players run data modify storage {ns}:main banned_players set value {{}}
 function {ns}:player/add_to_banned_list with storage {ns}:main
-scoreboard players set #banned {ns}.data 1
 """)
 
 	# Separate function for ban command (isolated to prevent crashes if permission denied)

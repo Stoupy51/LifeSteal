@@ -1,8 +1,8 @@
 
 # ruff: noqa: E501
 # Imports
-from beet import Context
-from stewbeet import write_function
+from beet import Advancement, Context
+from stewbeet import JsonDict, set_json_encoder, write_function
 
 
 # Setup the main player tick function
@@ -64,17 +64,27 @@ scoreboard players set @s {ns}.kill 0
 def setup_player_on_death(ctx: Context) -> None:
 	ns: str = ctx.project_id
 
+	# The kill score only tells that someone killed someone, this trigger tells who died from a player
+	json_content: JsonDict = {"criteria":{"requirement":{"trigger":"minecraft:entity_killed_player","conditions":{"entity":{"type":"minecraft:entity_properties","entity":"this","predicate":{"minecraft:entity_type":"minecraft:player"}}}}}}
+	json_content["rewards"] = {"function": f"{ns}:player/killed_by_player"}
+	ctx.data[ns].advancements["killed_by_player"] = set_json_encoder(Advancement(json_content), max_level=-1)
+	write_function(f"{ns}:player/killed_by_player", f"""
+advancement revoke @s only {ns}:killed_by_player
+tag @s add {ns}.killed_by_player
+""")
+
 	write_function(f"{ns}:player/on_death", f"""
-# Reset death score
+# Reset death score and cause (before a ban saves the player with it)
 scoreboard players set @s {ns}.death 0
+execute store success score #by_player {ns}.data run tag @s remove {ns}.killed_by_player
 
 # Calculate minimum hearts threshold
 execute store result score #real_min_hearts {ns}.data run scoreboard players get MIN_HEARTS {ns}.data
 execute if score USE_HALF_HEARTS {ns}.data matches 1 unless score #real_min_hearts {ns}.data matches 1 run scoreboard players operation #real_min_hearts {ns}.data *= #2 {ns}.data
 
 # If (died from a player AND STEAL_ON_KILL is enabled), or (died from natural causes and NATURAL_DEATH_HEART_LOSE is 1), remove a heart (only if above minimum)
-execute if score @s {ns}.hearts > #real_min_hearts {ns}.data if entity @a[scores={{{ns}.kill=1..}}] if score STEAL_ON_KILL {ns}.data matches 1 run function {ns}:player/remove_one_heart
-execute if score @s {ns}.hearts > #real_min_hearts {ns}.data unless entity @a[scores={{{ns}.kill=1..}}] unless score NATURAL_DEATH_HEART_LOSE {ns}.data matches 0 run function {ns}:player/remove_one_heart
+execute if score @s {ns}.hearts > #real_min_hearts {ns}.data if score #by_player {ns}.data matches 1 if score STEAL_ON_KILL {ns}.data matches 1 run function {ns}:player/remove_one_heart
+execute if score @s {ns}.hearts > #real_min_hearts {ns}.data unless score #by_player {ns}.data matches 1 unless score NATURAL_DEATH_HEART_LOSE {ns}.data matches 0 run function {ns}:player/remove_one_heart
 
 # Check if reached minimum hearts
 execute if score @s {ns}.hearts <= #real_min_hearts {ns}.data run function {ns}:player/reached_min_hearts
@@ -101,7 +111,7 @@ execute if score #lose_heart_msg {ns}.data matches 1 run function {ns}:player/lo
 function {ns}:player/update_health
 
 # Drop a heart if player wasn't killed by another, and if NO_HEART_DROP_OR_STEAL and NATURAL_DEATH_HEART_DROP are enabled
-execute unless score NO_HEART_DROP_OR_STEAL {ns}.data matches 1 unless entity @a[scores={{{ns}.kill=1..}}] if score NATURAL_DEATH_HEART_DROP {ns}.data matches 1 run function {ns}:player/drop_heart_at_death
+execute unless score NO_HEART_DROP_OR_STEAL {ns}.data matches 1 unless score #by_player {ns}.data matches 1 if score NATURAL_DEATH_HEART_DROP {ns}.data matches 1 run function {ns}:player/drop_heart_at_death
 """)
 
 

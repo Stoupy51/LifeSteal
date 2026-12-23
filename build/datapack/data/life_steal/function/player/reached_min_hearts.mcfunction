@@ -7,7 +7,7 @@
 #
 
 # If died from a player but not BAN_REACHING_MIN_HEARTS configuration, do not reward the killer
-execute unless score BAN_REACHING_MIN_HEARTS life_steal.data matches 1 run scoreboard players remove @a[scores={life_steal.kill=1..}] life_steal.kill 1
+execute if score #by_player life_steal.data matches 1 unless score BAN_REACHING_MIN_HEARTS life_steal.data matches 1 run scoreboard players remove @a[scores={life_steal.kill=1..}] life_steal.kill 1
 
 # Make sure player does not have less than minimum hearts
 execute if score @s life_steal.hearts < #real_min_hearts life_steal.data run scoreboard players operation @s life_steal.hearts = #real_min_hearts life_steal.data
