@@ -1,5 +1,6 @@
 {
 	"values": [
+		"#life_steal:dependencies",
 		"life_steal:v2.5.2/load/enumerate"
 	]
 }

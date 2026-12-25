@@ -8,6 +8,7 @@
 scoreboard objectives add life_steal.data dummy
 tag Stoupy51 add convention.debug
 
-# Confirm load
-function life_steal:v2.5.2/load/confirm_load
+# Check dependencies and wait for a player to connect (to get server version)
+function life_steal:v2.5.2/load/check_dependencies
+function life_steal:v2.5.2/load/valid_dependencies
 

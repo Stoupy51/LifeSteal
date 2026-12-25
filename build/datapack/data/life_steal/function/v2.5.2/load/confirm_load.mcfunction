@@ -1,7 +1,7 @@
 
 #> life_steal:v2.5.2/load/confirm_load
 #
-# @within	life_steal:v2.5.2/load/secondary
+# @within	life_steal:v2.5.2/load/valid_dependencies
 #
 
 scoreboard objectives add life_steal.kill playerKillCount
@@ -26,6 +26,9 @@ execute unless score NO_HEART_DROP_OR_STEAL life_steal.data matches 0..1 run sco
 execute unless score HEARTS_NEVER_DESPAWN life_steal.data matches 0..1 run scoreboard players set HEARTS_NEVER_DESPAWN life_steal.data 1
 execute unless score SPECTATOR_INSTEAD life_steal.data matches 0..1 run scoreboard players set SPECTATOR_INSTEAD life_steal.data 0
 execute unless score LAST_CHANCE life_steal.data matches 0..1 run scoreboard players set LAST_CHANCE life_steal.data 0
+
+# Hearts dropped before HEARTS_NEVER_DESPAWN was turned on
+execute as @e[type=item] run function life_steal:calls/common_signals/new_item
 
 # Confirm load
 tellraw @a[tag=convention.debug] {"text":"[Loaded LifeSteal v2.5.2]","color":"green"}

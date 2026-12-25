@@ -53,7 +53,7 @@ Default settings:
 - ⚔️ Steal on kill is enabled (killing players rewards hearts and removes them from victims)
 - ⚡ Instantly consume hearts is disabled (hearts require full eating animation)
 - 🛑 No heart drop is disabled (hearts drop and can be stolen normally)
-- ♾️ Hearts never despawn is enabled (dropped heart items keep their age reset to prevent despawn)
+- ♾️ Hearts never despawn is enabled (dropped heart items stay on the ground forever)
 
 Alternatively, settings can be customized manually using the following commands (requires operator permissions):
 - ⬆️ `scoreboard players set MAX_HEARTS life_steal.data 20` (Absolute maximum of 20 hearts)
@@ -69,7 +69,7 @@ Alternatively, settings can be customized manually using the following commands 
 - ⚔️ `scoreboard players set STEAL_ON_KILL life_steal.data 1` (1 = killing players rewards hearts and removes them from victims, 0 = disable heart stealing on kill)
 - ⚡ `scoreboard players set INSTANTLY_CONSUME_HEARTS life_steal.data 1` (1 = hearts are consumed instantly when used, 0 = require full eating animation)
 - 🛑 `scoreboard players set NO_HEART_DROP_OR_STEAL life_steal.data 1` (1 = hearts won't drop or be stolen when players die, overrides STEAL_ON_KILL by preventing all heart steal/drop on death, 0 = hearts drop and can be stolen normally)
-- ♾️ `scoreboard players set HEARTS_NEVER_DESPAWN life_steal.data 1` (1 = dropped heart items never despawn by constantly resetting their age, 0 = dropped heart items despawn naturally)
+- ♾️ `scoreboard players set HEARTS_NEVER_DESPAWN life_steal.data 1` (1 = dropped heart items never despawn, 0 = heart items dropped from now on despawn naturally)
 
 You can obtain the items using these commands:
 - `/function life_steal:_give_all` (gives all items from the datapack)
@@ -106,8 +106,8 @@ Run these as an operator, they tell you exactly where the problem is (⚠️ nam
 ```
 
 Most common causes:
-- ❌ `/ban and /pardon: NOT AVAILABLE` → set `function-permission-level=3` in `server.properties` and restart, or enable the "Spectator Instead of Ban" option (those commands don't exist in singleplayer/LAN).
-- ❌ `Banned by LifeSteal: NO` → the ban comes from somewhere else (manual `/ban`, plugin, misspelled name, renamed account). Use `/pardon Stoupy51` then `/function life_steal:player/force_revive {player:"Stoupy51"}` which unbans and restores hearts whatever the state.
+- ❌ `/ban and /pardon: NOT AVAILABLE`: set `function-permission-level=3` in `server.properties` and restart, or enable the "Spectator Instead of Ban" option (those commands don't exist in singleplayer/LAN).
+- ❌ `Banned by LifeSteal: NO`: the ban comes from somewhere else (manual `/ban`, plugin, misspelled name, renamed account). Use `/pardon Stoupy51` then `/function life_steal:player/force_revive {player:"Stoupy51"}` which unbans and restores hearts whatever the state.
 - ❌ The revive beacon must be renamed to the **exact** username in an anvil.
 
 ## 📥 Download links:

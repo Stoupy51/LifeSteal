@@ -1,7 +1,7 @@
 
 # Imports
 from beet import Context
-from stewbeet import write_load_file, write_tick_file, write_versioned_function
+from stewbeet import write_function, write_load_file, write_tick_file
 
 
 # Setup the load.mcfunction file with scoreboard objectives and default values
@@ -31,6 +31,9 @@ execute unless score NO_HEART_DROP_OR_STEAL {ns}.data matches 0..1 run scoreboar
 execute unless score HEARTS_NEVER_DESPAWN {ns}.data matches 0..1 run scoreboard players set HEARTS_NEVER_DESPAWN {ns}.data 1
 execute unless score SPECTATOR_INSTEAD {ns}.data matches 0..1 run scoreboard players set SPECTATOR_INSTEAD {ns}.data 0
 execute unless score LAST_CHANCE {ns}.data matches 0..1 run scoreboard players set LAST_CHANCE {ns}.data 0
+
+# Hearts dropped before HEARTS_NEVER_DESPAWN was turned on
+execute as @e[type=item] run function {ns}:calls/common_signals/new_item
 """, prepend = True)
 
 
@@ -47,8 +50,8 @@ execute as @a[sort=random,scores={{{ns}.death=1..}}] run function {ns}:player/ti
 execute as @a[sort=random] run function {ns}:player/tick
 """)
 
-	write_versioned_function("second_5", f"""
-# Keep dropped LifeSteal items from despawning when enabled.
-execute if score HEARTS_NEVER_DESPAWN {ns}.data matches 1 as @e[type=item,nbt={{Item:{{components:{{"minecraft:custom_data":{{{ns}:{{}}}}}}}}}}] run data modify entity @s Age set value 0s
-""")
+	# An item at the lowest age never gets older
+	write_function(f"{ns}:calls/common_signals/new_item", f"""
+execute if score HEARTS_NEVER_DESPAWN {ns}.data matches 1 if items entity @s contents *[custom_data~{{{ns}:{{}}}}] run data modify entity @s Age set value -32768s
+""", tags=["common_signals:signals/on_new_item"])
 
