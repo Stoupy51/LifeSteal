@@ -1,7 +1,7 @@
 
-#> life_steal:v2.5.2/tick
+#> life_steal:v2.5.3/tick
 #
-# @within	life_steal:v2.5.2/load/tick_verification
+# @within	life_steal:v2.5.3/load/tick_verification
 #
 
 # Check for USE_HALF_HEARTS configuration change

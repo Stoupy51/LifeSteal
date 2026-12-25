@@ -1,7 +1,7 @@
 
-#> life_steal:v2.5.2/load/confirm_load
+#> life_steal:v2.5.3/load/confirm_load
 #
-# @within	life_steal:v2.5.2/load/valid_dependencies
+# @within	life_steal:v2.5.3/load/valid_dependencies
 #
 
 scoreboard objectives add life_steal.kill playerKillCount
@@ -31,7 +31,7 @@ execute unless score LAST_CHANCE life_steal.data matches 0..1 run scoreboard pla
 execute as @e[type=item] run function life_steal:calls/common_signals/new_item
 
 # Confirm load
-tellraw @a[tag=convention.debug] {"text":"[Loaded LifeSteal v2.5.2]","color":"green"}
+tellraw @a[tag=convention.debug] {"text":"[Loaded LifeSteal v2.5.3]","color":"green"}
 scoreboard players set #life_steal.loaded load.status 1
-function life_steal:v2.5.2/load/set_items_storage
+function life_steal:v2.5.3/load/set_items_storage
 

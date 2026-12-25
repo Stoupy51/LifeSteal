@@ -1,7 +1,7 @@
 
-#> life_steal:v2.5.2/load/check_dependencies
+#> life_steal:v2.5.3/load/check_dependencies
 #
-# @within	life_steal:v2.5.2/load/secondary
+# @within	life_steal:v2.5.3/load/secondary
 #
 
 ## Check if LifeSteal is loadable (dependencies)
